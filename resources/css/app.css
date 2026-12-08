@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Urbanist', ui-sans-serif, system-ui, sans-serif;
+
+    --color-off: #f3f4f1;
+    --color-line: #e8eae4;
+    --color-ink: #151a12;
+    --color-muted: #676d62;
+    --color-lime: #b3ee72;
+    --color-lime-soft: #e5f8d0;
+    --color-forest: #15420f;
+    --color-income: #12814a;
+    --color-expense: #c93a36;
+    --color-due: #c2520f;
+
+    --radius-card: 1.75rem;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-forest);
+        outline-offset: 2px;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-card bg-white p-5 sm:p-7;
+    }
+
+    .btn {
+        @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-60;
+    }
+
+    .btn-dark {
+        @apply bg-forest text-lime hover:bg-forest/90;
+    }
+
+    .btn-line {
+        @apply border border-forest/50 text-forest hover:bg-lime-soft;
+    }
+
+    .btn-soft {
+        @apply bg-off text-ink hover:bg-line;
+    }
+
+    .btn-lime {
+        @apply bg-lime text-forest hover:bg-lime/80;
+    }
+
+    .icon-btn {
+        @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-off text-ink transition-colors hover:bg-line;
+    }
+
+    .field {
+        @apply h-12 w-full rounded-2xl border border-transparent bg-off px-4 text-base text-ink placeholder:text-muted/70 focus:border-forest focus:bg-white focus:outline-none;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-muted;
+    }
+
+    .chip {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    }
+}
+
+.hide-values .money {
+    filter: blur(9px);
+    user-select: none;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
